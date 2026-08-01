@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package media;
+
+service MediaUpload {
+  // Check if server can accept an upload (leaky-bucket queue).
+  rpc RequestUpload(UploadMetadata) returns (UploadAck);
+  // Stream the file in chunks after RequestUpload accepted.
+  rpc Upload(stream UploadChunk) returns (UploadResult);
+  // List uploaded files
+  rpc ListUploads(Empty) returns (UploadList);
+}
+
+message Empty {}
+
+message UploadMetadata {
+  string filename = 1;
+}
+
+message UploadAck {
+  bool accepted = 1;
+}
+
+message UploadChunk {
+  string filename = 1;
+  bytes data = 2;
+  bool final = 3; // marks last chunk
+}
+
+message UploadResult {
+  bool success = 1;
+  string message = 2;
+}
+
+message UploadEntry {
+  string filename = 1;
+  string saved_path = 2;
+}
+
+message UploadList {
+  repeated UploadEntry items = 1;
+}

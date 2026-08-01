@@ -1,0 +1,7 @@
+body { font-family: sans-serif; margin: 16px; }
+.grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.card { width: 320px; border: 1px solid #ddd; padding: 6px; }
+.card video { display: block; background: #000; }
+.card div { margin-top: 6px; font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); align-items: center; justify-content: center; }
+.modal video { max-width: 90%; max-height: 90%; }
